@@ -28,9 +28,11 @@ export default function Dashboard() {
   const [photo, setPhoto] = useState<File | null>(null);
 
   const { data: loggedInUserPhoto, refetch: refetchUserPhoto } =
-    useGetUserPhotoQuery(userId);
+    useGetUserPhotoQuery(userId, { skip: !userId });
 
-  const { refetch: refetchUserData } = useGetUserQuery(userId);
+  const { refetch: refetchUserData } = useGetUserQuery(userId, {
+    skip: !userId,
+  });
 
   const [
     updateUserPhoto,

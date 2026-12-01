@@ -30,8 +30,12 @@ const HeaderSection = ({ children }: HeaderSectionProps) => {
   const userId = useSelector(currentUser);
   const { isLoggedIn } = useSelector((item: RootState) => item.auth);
 
-  const loggedInUserPhoto = useGetUserPhotoQuery(userId);
-  const { data } = useGetUserQuery(userId);
+  const loggedInUserPhoto = useGetUserPhotoQuery(userId, {
+    skip: !userId, // Prevent request if userId is undefined
+  });
+  const { data } = useGetUserQuery(userId, {
+    skip: !userId, // Prevent request if userId is undefined
+  });
 
   const logout = async () => {
     dispatch(setLogout());
