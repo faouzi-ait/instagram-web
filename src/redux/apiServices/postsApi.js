@@ -3,17 +3,21 @@ import { apiSlice } from '../apiBaseService/baseApiQuery';
 export const apiPostListing = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPosts: builder.query({
-      query: ({ searchTerm, page, pageSize = 2 }) => {
+      query: ({ searchTerm = '', page = 1, pageSize = 6 }) => {
         const queryParams = new URLSearchParams({
-          q: searchTerm,
-          page,
-          pageSize,
+          page: String(page),
+          pageSize: String(pageSize),
         });
+
+        if (searchTerm.trim()) {
+          queryParams.set('q', searchTerm.trim());
+        }
+
         return `/listing-posts?${queryParams.toString()}`;
       },
       providesTags: ['Posts', 'Post'],
-      keepUnusedDataFor: 1,
-      refetchOnMountOrArgChange: true,
+      keepUnusedDataFor: 300,
+      refetchOnMountOrArgChange: 300,
     }),
     getSinglePost: builder.query({
       query: (id) => `/single-post/${id}`,

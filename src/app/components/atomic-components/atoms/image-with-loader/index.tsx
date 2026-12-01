@@ -1,8 +1,7 @@
 import React, { Suspense } from 'react';
 
+import Image from 'next/image';
 import styles from './imageWithLoader.module.css';
-
-const LazyImage = React.lazy(() => import('next/image'));
 
 interface ImageWithLoaderProps {
   src: string;
@@ -25,7 +24,7 @@ const ImageWithLoader: React.FC<ImageWithLoaderProps> = ({
     <div className={`${styles.imageWrapper} ${className || ''}`}>
       <div className={styles.loaderContainer}>
         <Suspense fallback={<div className={styles.loader}></div>}>
-          <LazyImage
+          <Image
             sizes={sizes}
             alt={alt}
             src={src}
