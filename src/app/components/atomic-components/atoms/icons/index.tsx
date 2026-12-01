@@ -21,10 +21,7 @@ export default function Icon({
   onClick,
 }: IconProps) {
   const iconFileName = iconMap[name];
-  const IconSvg = React.useMemo(
-    () => React.lazy(() => import(`./svgs/${iconFileName}`)),
-    [iconFileName]
-  );
+  const IconSvg = React.useMemo(() => React.lazy(() => import(`./svgs/${iconFileName}`)), [iconFileName]);
 
   if (!iconFileName) {
     return null;

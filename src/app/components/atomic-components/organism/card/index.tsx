@@ -45,12 +45,14 @@ const PostCard: React.FC<PostCardProps> = ({
   const { isLoggedIn } = useSelector((state: RootState) => state.auth);
   const userId = useSelector(currentUser);
   const [likePost] = api.useLikePostMutation();
-  const postUser = useGetUserQuery(post?.user);
+  const postUser = useGetUserQuery(post?.user, { skip: !post?.user });
   const [deletePost] = api.useDeletePostMutation();
   const [favoritePost] = api.useFavoritePostMutation();
   const [userFavoritePost] = api.useUserFavoritePostMutation();
   const [createReview] = api.useCreateReviewMutation();
-  const loggedInUserPhoto = useGetUserPhotoQuery(userId);
+  const loggedInUserPhoto = useGetUserPhotoQuery(userId, {
+    skip: !isLoggedIn || !userId,
+  });
 
   const isPostLiked = util.isLiked(post, userId);
   const isOwnPost = util.isOwnerPost(post, userId);
@@ -162,13 +164,7 @@ const PostCard: React.FC<PostCardProps> = ({
       </div>
 
       {post.photo && (
-        <ImageWithLoader
-          src={post.photo}
-          alt='Post Image'
-          sizes='auto'
-          priority
-          fill
-        />
+        <ImageWithLoader src={post.photo} alt='Post Image' sizes='auto' fill />
       )}
 
       <div className={styles.content}>

@@ -35,12 +35,12 @@ export const authApi = apiSlice.injectEndpoints({
     getUserPhoto: builder.query({
       query: (id) => `/user-photo/${id}`,
       providesTags: ['Photo'],
-      keepUnusedDataFor: 1,
+      keepUnusedDataFor: 300,
     }),
     getUser: builder.query({
       query: (id) => `/user/${id}`,
       providesTags: ['User'],
-      keepUnusedDataFor: 1,
+      keepUnusedDataFor: 300,
     }),
   }),
 });
